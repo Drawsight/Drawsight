@@ -31,6 +31,12 @@ jobs:
             echo "===== $product full CSV"
             curl -sS -L --max-time 60 -A 'DrawSight/1.0 (Express Entry forecasts)' -H 'Accept: text/csv,*/*;q=0.8' "https://www150.statcan.gc.ca/t1/wds/rest/getFullTableDownloadCSV/$product/en" -o "/tmp/$product.csv" -w 'HTTP %{http_code} type=%{content_type} bytes=%{size_download}\n'
             cat "/tmp/$product.csv"; echo
+            zip_url=$(python -c "import json,sys; print(json.load(open('/tmp/'+sys.argv[1]+'.csv'))['object'])" "$product")
+            echo "===== $product ZIP metadata"
+            curl -sS -L -I --max-time 60 -A 'DrawSight/1.0 (Express Entry forecasts)' "$zip_url" | grep -iE '^(HTTP|content-length|content-type|accept-ranges)'
+            echo "===== $product first 1 MB"
+            curl -sS -L --max-time 60 -A 'DrawSight/1.0 (Express Entry forecasts)' -H 'Range: bytes=0-1048575' "$zip_url" -o "/tmp/$product.zip" -w 'HTTP %{http_code} type=%{content_type} bytes=%{size_download}\n'
+            file "/tmp/$product.zip" || true
           done
       - name: Preserve source observations and bytes
         if: always()
