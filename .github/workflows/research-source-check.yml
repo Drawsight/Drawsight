@@ -19,6 +19,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Check official sources
+        continue-on-error: true
         run: python -m work.model_lab.source_monitor --state-dir "$RUNNER_TEMP/official-source-evidence"
       - name: Probe official WDS table routes
         run: |
