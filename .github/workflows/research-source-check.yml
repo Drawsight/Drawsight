@@ -30,7 +30,7 @@ jobs:
             python -c "import json,sys; p=sys.argv[1]; d=json.load(open('/tmp/'+p+'-metadata.json')); o=d[0]['object']; print('title:',o['cubeTitleEn']); print('datapoints:',o['nbDatapointsCube'],'series:',o['nbSeriesCube']); print('dimensions:',[(x['dimensionNameEn'],len(x['member'])) for x in o['dimension']])" "$product"
             echo "===== $product full CSV"
             curl -sS -L --max-time 60 -A 'DrawSight/1.0 (Express Entry forecasts)' -H 'Accept: text/csv,*/*;q=0.8' "https://www150.statcan.gc.ca/t1/wds/rest/getFullTableDownloadCSV/$product/en" -o "/tmp/$product.csv" -w 'HTTP %{http_code} type=%{content_type} bytes=%{size_download}\n'
-            head -c 160 "/tmp/$product.csv" | tr '\n' ' '; echo
+            cat "/tmp/$product.csv"; echo
           done
       - name: Preserve source observations and bytes
         if: always()
