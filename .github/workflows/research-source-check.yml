@@ -3,6 +3,9 @@ name: Research source check
 on:
   workflow_dispatch:
   pull_request:
+  push:
+    branches:
+      - copilot/wds-vector-fallback-2
 
 permissions:
   contents: read
