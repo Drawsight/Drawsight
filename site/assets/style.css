@@ -385,3 +385,10 @@ table.data td.ok { color: var(--confirmed); font-weight: 700; } table.data td.ba
 .explore-more { margin-top: 12px; color: var(--muted); }
 @media (max-width: 860px) { .goal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .goal-grid { grid-template-columns: 1fr; } }
+
+.where-next { padding-bottom: 28px; }
+.where-next h2 { margin-top: 8px; }
+.where-next .goal-grid a { display: block; }
+.where-next .goal-grid b { display: block; }
+.where-next .goal-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 760px) { .where-next .goal-grid { grid-template-columns: 1fr; } }
