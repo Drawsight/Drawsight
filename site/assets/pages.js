@@ -368,7 +368,8 @@
     return `<section class="data-section" aria-labelledby="data-h"><h2 id="data-h">What the data says</h2>
       <p class="muted">${n0(rounds.length)} real IRCC draws analysed since 2015. Pick a category to see how its cutoffs have behaved${y != null ? ` against your ${y}` : ''}.</p>
       <div class="chips" role="tablist" aria-label="Category">${types.map(t => `<button type="button" role="tab" class="pill" data-t="${esc(t)}" aria-selected="${t === cur}">${esc(typeName(t))} <small>${cnt[t]}</small></button>`).join('')}</div>
-      <div id="data-panel" role="tabpanel">${cur ? dataPanel(rounds, cur, y, today) : ''}</div></section>`;
+      <div id="data-panel" role="tabpanel">${cur ? dataPanel(rounds, cur, y, today) : ''}</div>
+      <p class="explore-more">Want more? <a href="explore.html">Filter every draw since 2015</a> · <a href="forecasts.html">See forecasts by size</a> · <a href="record.html">Check how accurate we have been</a></p></section>`;
   }
 
   // ---------- HOME ----------
@@ -406,12 +407,15 @@
       <div class="wrap">
         ${heroHtml(w, today, recent, rounds)}
         ${dataSection(rounds, you(), today, (nextDrawCandidates(w, today)[0] || {e: {}}).e.type)}
-        <nav class="journeys" aria-label="Find what you need">
-          <a href="#draw-week"><b>${ended ? 'What could happen next?' : 'What happened this week?'}</b><span>Results and forecasts</span></a>
-          <a href="forecasts.html"><b>What could happen next?</b><span>Explore by category</span></a>
-          <a href="pool.html"><b>Where do I stand?</b><span>Explore the pool</span></a>
-          <a href="record.html"><b>How accurate are forecasts?</b><span>See the track record</span></a>
-        </nav>
+        <nav class="journeys goals" aria-labelledby="goals-h"><h2 id="goals-h">What are you looking for?</h2>
+          <div class="goal-grid">
+            <a href="#draw-week"><i aria-hidden="true">📅</i><b>${ended ? 'What could happen next?' : 'What happened this week?'}</b><span>This week's draws and forecasts</span></a>
+            <a href="forecasts.html"><i aria-hidden="true">🎯</i><b>My category</b><span>Forecasts for every draw type and size</span></a>
+            <a href="calculator.html"><i aria-hidden="true">🧮</i><b>Raise my score</b><span>Score yourself and see what helps most</span></a>
+            <a href="pool.html"><i aria-hidden="true">👥</i><b>Where do I stand?</b><span>Compare with everyone in the pool</span></a>
+            <a href="explore.html"><i aria-hidden="true">📈</i><b>See the history</b><span>Every draw since 2015, filterable</span></a>
+            <a href="record.html"><i aria-hidden="true">✅</i><b>Can I trust this?</b><span>Our forecasts, scored in public</span></a>
+          </div></nav>
         <div id="draw-week"></div>
         ${ended ? nextBlock : ''}
         ${!ended ? `<h2>Express Entry rounds this week</h2>
