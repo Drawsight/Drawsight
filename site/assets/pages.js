@@ -451,7 +451,7 @@
         </div>
       </div>`;
     const sel = $('.data-section .pill[aria-selected="true"]', main);
-    if (sel && sel.parentNode.scrollTo) sel.parentNode.scrollTo({left: Math.max(0, sel.offsetLeft - 16)});
+    if (sel && sel.parentNode && sel.parentNode.scrollTo) sel.parentNode.scrollTo({left: Math.max(0, sel.offsetLeft - 16)});
     $$('.data-section .pill', main).forEach(b => b.addEventListener('click', () => {
       $$('.data-section .pill', main).forEach(x => x.setAttribute('aria-selected', x === b));
       $('#data-panel', main).innerHTML = dataPanel(rounds, b.dataset.t, you(), today);
