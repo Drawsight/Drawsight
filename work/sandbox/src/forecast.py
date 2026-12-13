@@ -1,5 +1,5 @@
 """Play the next rounds forward from the sandbox's state after the last IRCC round, with Ian's own block inside it."""
-import os, sys, json, numpy as np, pandas as pd
+import os, sys, json, hashlib, numpy as np, pandas as pd
 sys.path.insert(0, '/home/claude/work/sandbox/src'); import run as RN, engine as E
 SIZES = (1000, 2000, 2500, 3000, 3500, 4000, 4500, 5000)
 FR_MODE = 'fortnight'
@@ -58,11 +58,16 @@ def schedule(cec=True):
         ev.append((D(hc), 'HC?', None))
     return sorted(ev, key=lambda e: e[0])
 def one(prm, seed, cec=True):
-    P, snaps, rounds = RN.run(prm, seed=seed, verbose=False)
-    t = t_last = E.day(str(pd.read_csv('/home/claude/work/ee_model/data/ircc_rounds.csv').date.max())[:10])   # last IRCC round replayed (Dec 8: was fixed Nov 26)
+    live = os.environ.get('DRAWSIGHT_LIVE_POOL_SNAPSHOT')
+    P, snaps, rounds = RN.run(prm, seed=seed, verbose=False, live_snapshot=json.loads(live) if live else None)
+    last_round = E.day(str(pd.read_csv('/home/claude/work/ee_model/data/ircc_rounds.csv').date.max())[:10])
+    t = t_last = max(last_round, P._t_last)
     ian = P.add_person(t, E.day('2026-09-16'), age=27, edu=3, clb=np.array([10, 10, 9, 10]), cdn_start=E.day('2025-04-01'), frn=3, noc='4212')
     P.frozen = {int(ian)}
     s_ian = int(P.score(t, np.array([ian]))[0]); out = dict(ian_score_now=s_ian, by_date={})
+    if live:
+        canonical = json.dumps(json.loads(live), sort_keys=True, separators=(',', ':')).encode()
+        out['live_pool_snapshot_sha256'] = hashlib.sha256(canonical).hexdigest()
     ix = P.ids(); sc, cdn = P.score(t, ix, parts=True); el = P.eligible(t, 'Healthcare', ix, cdn) & (ix != ian)
     out['hc_bands_nov26'] = {f'{a}-{b}': int((el & (sc >= a) & (sc <= b)).sum()) for a, b in ((451, 475), (476, 491), (492, 500), (501, 520), (521, 600), (601, 2000))}
     out['pile_info'] = getattr(P, 'pile_info', None)
