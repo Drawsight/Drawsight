@@ -520,5 +520,7 @@ a.g-res:hover .g-go { opacity: 1; text-decoration: underline; }
 .g-calc .hero-score { margin: 6px 0 4px; }
 .g-calc .hero-row input { max-width: none; min-height: 48px; font-size: 22px; }
 .g-calc .hero-row .btn { min-height: 48px; font-size: 16px; flex: 1 1 100%; }
-.g-calc-note { margin: 8px 0 2px; }
+.g-part { display: block; }
+.g-part-calc { margin-top: 14px; padding-top: 14px; border-top: 2px dashed var(--line); }
+.g-part h2 { font-size: 19px; }
 @media (max-width: 860px) { .hero.solo { padding-top: 12px; } }

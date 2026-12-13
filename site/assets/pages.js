@@ -396,12 +396,13 @@
     }).join('');
     return `<section class="glance" aria-label="At a glance">
       <article class="g-card"><h2>Forecasts</h2><p class="small muted">Next likely draws: cutoff, range and the models behind it</p><ul class="g-list g-results">${fc || '<li>No draw forecast yet.</li>'}</ul><a class="g-link" href="forecasts.html">All categories and sizes →</a></article>
-      <article class="g-card g-calc"><h2>Will your score get an invitation?</h2>
-        <form class="hero-score" id="hero-score"><label for="hero-crs">Your CRS score</label>
-          <div class="hero-row"><input id="hero-crs" type="number" inputmode="numeric" min="0" max="1200" placeholder="e.g. 491" ${y != null ? `value="${y}"` : ''}><button class="btn primary" type="submit">Show my chances</button></div>
-          <span class="small muted">Saved only on this device.${y == null ? ' Enter it for a plain-words read on where you stand.' : ''}</span></form>
-        <p class="small muted g-calc-note">Don't know your score? The CRS calculator scores your profile with IRCC's current points grid and shows what would raise it.</p>
-        <a class="g-link" href="calculator.html">${y != null ? 'Update my score in the calculator →' : 'Open the CRS calculator →'}</a></article>
+      <article class="g-card g-calc">
+        <section class="g-part" aria-labelledby="g-score-h"><h2 id="g-score-h">Will your score get an invitation?</h2>
+          <form class="hero-score" id="hero-score"><label for="hero-crs">Your CRS score</label>
+            <div class="hero-row"><input id="hero-crs" type="number" inputmode="numeric" min="0" max="1200" placeholder="e.g. 491" ${y != null ? `value="${y}"` : ''}><button class="btn primary" type="submit">Show my chances</button></div>
+            <span class="small muted">Saved only on this device.${y == null ? ' Enter it for a plain-words read on where you stand.' : ''}</span></form></section>
+        <section class="g-part g-part-calc" aria-labelledby="g-calc-h"><h2 id="g-calc-h">CRS calculator</h2><p class="small muted">${y != null ? `Your saved score is <b>${y}</b>.` : 'Find your score in a few minutes.'}</p><ul class="g-list"><li><span>Score your profile with IRCC's current points grid</span></li><li><span>See what would raise it most</span></li><li><span>Check which draws you can be invited in</span></li></ul><a class="btn primary" href="calculator.html">${y != null ? 'Update my score' : 'Calculate my score'}</a></section>
+      </article>
     </section>
     <p class="small muted">Forecasts are estimates, not facts or IRCC announcements, and not immigration advice. Data as of ${esc(String(w.made_at).replace('T', ' '))} Toronto time.</p>`;
   }
