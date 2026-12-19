@@ -119,8 +119,9 @@ def one(prm, seed, cec=True):
                 except Exception as ex:
                     out.setdefault('other_err', {})[ck] = str(ex)[:200]
             res = {}
+            pos, sc = P.rank_of(d, 'Healthcare', ian)
             for z in SIZES:
-                pos, sc = P.rank_of(d, 'Healthcare', ian); cut = supported_cutoff(P, d, 'Healthcare', z, len(sc))
+                cut = supported_cutoff(P, d, 'Healthcare', z, len(sc))
                 res[str(z)] = dict(cutoff=cut, invited=bool(pos is not None and pos <= z), rank=pos)
             res['n_eligible'] = len(sc)
             res['ian_score'] = int(P.score(d, np.array([ian]))[0])
